@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "magicpost": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://mcp.magicpost.in/mcp",
+        "--header",
+        "Authorization:Bearer mp_YOUR_TOKEN"
+      ]
+    }
+  }
+}

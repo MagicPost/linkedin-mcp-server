@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.MagicPost/linkedin-mcp-server",
+  "title": "MagicPost LinkedIn MCP Server",
+  "description": "Write, schedule and publish LinkedIn posts, reply to comments, find leads and read analytics.",
+  "repository": {
+    "url": "https://github.com/MagicPost/linkedin-mcp-server",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "websiteUrl": "https://magicpost.in/features/linkedin-mcp",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.magicpost.in/mcp"
+    }
+  ]
+}

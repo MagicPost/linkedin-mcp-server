@@ -1,0 +1,182 @@
+# Tools of the MagicPost LinkedIn MCP server
+
+The server at `https://mcp.magicpost.in/mcp` exposes **105 tools** in 11 groups. This list was generated from the production server on November 27, 2026. The live reference, with every input and output, is the [tool catalog](https://dev.magicpost.in/mcp/tools): a connected assistant always gets the current list from the server itself.
+
+Every tool carries a title and a safety annotation: 47 are read-only (`readOnlyHint`), 58 write or delete (`destructiveHint`), so a client can ask for confirmation before anything changes.
+
+An organisation admin can run 98 of the 105 tools on an account they manage by passing `member_user_id`. An account that manages nobody is not shown the 11 organisation admin tools, so its assistant lists 94.
+
+| Group | Tools |
+|---|---:|
+| [Generation & styles](#generation--styles) | 7 |
+| [Posts](#posts) | 17 |
+| [Scheduling & calendar](#scheduling--calendar) | 8 |
+| [Post discussion & approval](#post-discussion--approval) | 2 |
+| [Ideas](#ideas) | 11 |
+| [Media library & collections](#media-library--collections) | 7 |
+| [Comments & engagement](#comments--engagement) | 14 |
+| [Analytics & insights](#analytics--insights) | 6 |
+| [Inspiration](#inspiration) | 1 |
+| [Leads & CRM](#leads--crm) | 20 |
+| [Org / team](#org--team) | 12 |
+| **Total** | **105** |
+
+## Generation & styles
+
+| Tool | Purpose |
+|---|---|
+| `generate_post` | Generate a new LinkedIn post and persist it as a draft. |
+| `list_templates` | List the post templates this user can generate from: the same library as the template picker of the MagicPost editor. |
+| `list_my_writing_styles` | List the LinkedIn profiles the user has imported as writing-style candidates, including which one is currently active in the UI. |
+| `find_writing_style_profile` | Search the global LinkedIn profile catalog by name or LinkedIn URL. |
+| `add_writing_style_profile` | Attach a LinkedIn profile to the user's account as a writing-style candidate, scraping its posts if needed. |
+| `get_generation_settings` | Read what MagicPost knows about the user and how it writes their posts: the "Knowledge base" page of the app. |
+| `manage_generation_settings` | Change what MagicPost knows about the user and how it writes their posts, as on the "Knowledge base" page of the app. |
+
+## Posts
+
+| Tool | Purpose |
+|---|---|
+| `list_my_posts` | List the user's posts filtered by lifecycle status. |
+| `get_post` | Fetch the full record for a single MagicPost owned by the user. |
+| `create_or_update_post` | Create a new draft post (no post_id) or update an existing one's text. |
+| `attach_media_to_post` | Attach one image, video, or PDF to a draft, from a chat file or a public HTTPS link. |
+| `prepare_post_media_upload` | Prepare a short-lived upload for a local image, video, or PDF. |
+| `complete_post_media_upload` | Validate an uploaded local file and attach it to its draft. |
+| `update_post_media` | Edit an existing draft attachment without losing its scheduled comments. |
+| `remove_post_media` | Remove one attachment from a draft (its `url` from get_post's file_post; never invent it), or all of them with remove_all=True. |
+| `create_media_drop_link` | Create a temporary link where the user drops images, a video or a PDF from their browser to attach them to a draft, without logging in. |
+| `attach_html_slides` | Design a visual or a carousel yourself in HTML/CSS: MagicPost renders it and attaches it to a draft. |
+| `score_post` | Run MagicPost's Post AI score on a LinkedIn post: the same scan as the editor's "Score IA". |
+| `delete_post` | Delete one of the user's posts (`post_id` from list_my_posts, get_calendar or get_post). |
+| `duplicate_post` | Copy one of the user's posts (draft, scheduled or published) into a new draft, like "Reuse this post" in the app: same text, same poll (votes reset), same link preview and, by default, the same media. |
+| `manage_labels` | The user's post labels, the colored tags of the MagicPost editor and "My posts". |
+| `import_linkedin_post` | Save a LinkedIn post, from any author, into one of the user's saved posts collections, from its link. |
+| `search_mentions` | Find the LinkedIn person or company page to @mention in a post or a comment, by name or by LinkedIn URL. |
+| `list_recent_mentions` | List the people and company pages the user has already tagged in MagicPost, the most recently added first: typically their team, their company page and regular partners. |
+
+## Scheduling & calendar
+
+| Tool | Purpose |
+|---|---|
+| `schedule_post` | Schedule a post for future publication on LinkedIn. |
+| `cancel_scheduled_post` | Cancel a scheduled post: it goes back to drafts, nothing is deleted. |
+| `publish_post_now` | Publish a post to LinkedIn immediately (no schedule). |
+| `schedule_post_comment` | Arm a comment that MagicPost publishes on LinkedIn under the user's post, `minutes_after` minutes after the post goes live (0 = right after publication). |
+| `delete_post_comment` | Remove a comment armed with schedule_post_comment, before it is published on LinkedIn. |
+| `get_calendar` | Show the user's MagicPost content calendar over a period, as the app's calendar shows it: the posts scheduled to go out, the posts already published on LinkedIn (with MagicPost or directly on LinkedIn), and the ideas placed on calendar days (planned topics with no post written yet). |
+| `manage_calendar_idea` | Plan a topic on a calendar day without writing the post yet, as the user does by dropping an idea on the MagicPost calendar. |
+| `get_recommended_posting_times` | Recommended days and hours to publish on LinkedIn, the same data as the heatmap of the MagicPost scheduler: median engagement of millions of LinkedIn posts by day and hour, scored 0-100. |
+
+## Post discussion & approval
+
+| Tool | Purpose |
+|---|---|
+| `list_post_discussion` | The internal discussion of MagicPost posts: messages, comments on a passage of the text and replies left by the account, its organisation admins and its client through a shared calendar link. |
+| `manage_post_discussion` | Write in the internal discussion of a MagicPost post (draft or scheduled), or change its validation state, as the app does. |
+
+## Ideas
+
+| Tool | Purpose |
+|---|---|
+| `add_idea_to_notebook` | Save a post idea to the user's MagicPost Idea notebook, to write later. |
+| `list_notebook_ideas` | List the ideas saved in the user's MagicPost Idea notebook, in the order of the notebook board. |
+| `get_notebook_idea` | Read one idea of the user's MagicPost Idea notebook in full: notes, elements, labels, attached files, client visibility. |
+| `manage_notebook_idea` | Change, copy or delete one idea of the user's MagicPost Idea notebook. |
+| `manage_idea_attachment` | Attach a file to an idea of the user's notebook, or remove one. |
+| `manage_notebook_columns` | Read or change the columns of the user's notebook board, and the notebook setting "new ideas visible to the client". |
+| `get_idea_generator` | Read the user's MagicPost idea generator (My ideas > Generator). |
+| `manage_idea_sources` | Add, edit or delete the sources the idea generator draws from, or suggest new ones from the user's LinkedIn profile. |
+| `generate_ideas` | Generate a batch of 6 LinkedIn post ideas with the MagicPost idea generator, exactly like the Generate button of the app. |
+| `manage_generated_idea` | Act on one idea of a generated batch. |
+| `update_idea_generator_settings` | Change how the idea generator works, like its settings panel in the app. |
+
+## Media library & collections
+
+| Tool | Purpose |
+|---|---|
+| `list_media_library` | List the media saved in the user's MagicPost media library: files uploaded in the app, and visuals or carousels made with MagicPost (source "ai"). |
+| `get_media_library_overview` | Folders, counts and storage of the user's media library, plus its setting for new media shared with the client. |
+| `manage_media_folder` | Create, rename or delete a folder of the user's media library. |
+| `manage_media_asset` | Add, change, delete or share media of the user's media library. |
+| `attach_library_media_to_post` | Attach a media of the user's library (`asset_id` from list_media_library) to one of their drafts (`post_id`), without uploading the file again. |
+| `list_collections` | List the user's collections of saved LinkedIn posts (the "Saved" posts of the Inspirations page in MagicPost), with the posts in each, most recently saved first. |
+| `manage_collection` | Create, rename or delete a collection of saved LinkedIn posts, or save a post in it or remove it. |
+
+## Comments & engagement
+
+| Tool | Purpose |
+|---|---|
+| `list_received_comments` | List the comments people left on one of the user's published LinkedIn posts: text, author (name, headline, profile URL), date, and whether it is a reply (with its parent comment). |
+| `sync_received_comments` | Fetch the latest comments of one of the user's published posts from LinkedIn (through MagicPost's data provider), in the background. |
+| `reply_to_comment` | Reply to, and/or react to, a comment someone left on one of the user's OWN published posts, from the user's LinkedIn account. |
+| `engage_with_post` | React to and/or comment on a LinkedIn post (typically someone else's) from the user's account. |
+| `list_engagement_queue` | List the reactions, comments and replies queued by engage_with_post and reply_to_comment (a reaction to a received comment has kind `comment_reaction`): pending ones first (with `starts_in_seconds`), then those of the last 7 days (sent with their `comment_url`, failed with their `error`). |
+| `cancel_queued_engagement` | Cancel an action of the engagement queue before it goes out (its `id` from engage_with_post, reply_to_comment or list_engagement_queue). |
+| `get_engagement_feed` | Read the Engagement feed of the MagicPost app: recent LinkedIn posts of the creators the user follows, to like or comment on. |
+| `get_engagement_activity` | The user's engagement on other people's posts, as the Engagement screen of the app shows it. |
+| `manage_engagement_feed` | Change what the Engagement screen of the app shows, for the user's own account. |
+| `list_engagement_lists` | Read the user's Engagement lists: the lists of LinkedIn people and company pages they follow in MagicPost to like and comment on their posts (the "Engagement on other posts" page). |
+| `manage_engagement_list` | Change the user's Engagement lists (the LinkedIn people and pages they follow in MagicPost to engage with their posts). |
+| `manage_engagement_gesture` | Undo or change a like or a comment the user already made on a LinkedIn post (from MagicPost, the app or engage_with_post). |
+| `manage_comment_bookmarks` | The user's saved comments in MagicPost: reusable comment texts (with an optional image) offered when commenting on others' posts (`source` "engagement") or scheduling comments under their own posts (`source` "my_posts"). |
+| `get_engagement_recommendations` | The Recommendations space of the user's Engagement page: LinkedIn profiles worth following and engaging with. |
+
+## Analytics & insights
+
+| Tool | Purpose |
+|---|---|
+| `list_linkedin_post_metrics` | List per-post LinkedIn metrics for an inclusive date range. |
+| `get_metrics_summary` | Get a compact summary of the user's LinkedIn analytics. |
+| `get_metrics_freshness` | Check when LinkedIn post metrics were last updated. |
+| `refresh_my_posts` | Trigger a fresh pull of the user's LinkedIn posts and wait until done. |
+| `get_insights` | Read the insights of the MagicPost Statistics page beyond the raw stats: how the account compares with similar creators, which formats, post lengths and days work, and who engages with its posts. |
+| `manage_audience_analysis` | Start or stop the analysis of who likes and comments on the user's recent LinkedIn posts (the Audience tab of the Statistics page). |
+
+## Inspiration
+
+| Tool | Purpose |
+|---|---|
+| `search_inspiration_posts` | Search the global LinkedIn inspiration catalogue (NOT the user's own posts) for high-performing examples to draw inspiration from. |
+
+## Leads & CRM
+
+| Tool | Purpose |
+|---|---|
+| `list_leads` | List the user's LinkedIn leads (prospects detected from the engagement on their posts and qualified against their ICPs). |
+| `get_lead` | Full detail of one lead: profile, interactions (likes/comments on the user's posts), qualification reasoning, icebreaker, and CRM sync state (`deliveries` to connected external CRMs). |
+| `list_icps` | List the user's ICPs (Ideal Customer Profiles). |
+| `get_leads_summary` | Leads quota status: trial state (is_trial, trial_days_remaining, trial_ends_at), monthly quota (leads_monthly_included, leads_consumed_in_period, leads_remaining), top-ups (topup_leads_remaining, topups_detail), and renewal date (period_end). |
+| `get_detection_status` | Poll the status of running lead detections (they are async and typically take 2-15 minutes). |
+| `detect_leads` | Detect new leads from the engagement (likes + comments) on one of the user's LinkedIn posts. |
+| `update_lead` | Update a lead's pipeline fields. |
+| `suggest_icps` | Suggest 3 to 4 ICPs (Ideal Customer Profiles) for the user, written from their LinkedIn profile and recent posts. |
+| `create_icp` | Create an ICP (Ideal Customer Profile): the kind of prospect the user wants to find. |
+| `update_icp` | Change one of the user's ICPs: its definition, filters or keywords. |
+| `get_icp` | One ICP in full: definition, filters, keywords, digest_status, sharing state, `example_profiles` (name and headline of each example URL) and `auto_engagement` (whether its A/B/C leads feed an engagement list). |
+| `manage_icp` | One action on one ICP. |
+| `score_icp_leads` | Run the user's existing prospects through an ICP. |
+| `manage_icp_leads` | Add leads to an ICP by hand (they are kept in it whatever their score, and count as a fit for this ICP), or remove them from it. |
+| `preview_icp_audience` | A random sample of LinkedIn profiles matching some ICP filters, like the calibration step of the app's ICP form: use it to check that the filters describe the right people before `create_icp` or `update_icp`. |
+| `list_lead_exclusions` | Read the user's Leads exclusion list: the people and companies they never want to prospect. |
+| `manage_lead_exclusions` | Change the user's Leads exclusion list (people and companies never to prospect). |
+| `get_lead_credit_history` | Leads credit history: how the user's lead credits were used and refilled. |
+| `manage_crm_connections` | The connected tools of the Leads page: CRMs and webhooks that receive the user's leads. |
+| `send_leads_to_crm` | Send leads of this account (`prospect_id` values from list_leads) to one route of a connected tool, like the "Send to my tools" action of the Leads page. |
+
+## Org / team
+
+| Tool | Purpose |
+|---|---|
+| `list_org_members` | List the active members of your organisation. |
+| `get_org_metrics_summary` | Compact analytics for the org or one specific member. |
+| `list_org_member_posts` | List posts across the org, optionally scoped to one member. |
+| `get_org_member_post` | Fetch the full record of ONE post owned by a member of your org. |
+| `create_member_post` | Create a draft owned by a specific organisation member. |
+| `schedule_member_post` | Schedule a post on behalf of an org member. |
+| `add_member_idea_to_notebook` | Save a post idea to the Idea notebook of a specific organisation member, to write later. |
+| `list_org_leads` | List the leads of the whole team, like the "All" view of the organisation's Leads page: one item per person, with every team member who holds that lead. |
+| `list_org_icps` | The ICPs shared at the organisation level (Team organisations). |
+| `get_team_activity` | Read the team activity of the user's organisation, as the app's Activity page and team calendar show it. |
+| `list_org_groups` | List the member groups of the user's organisation (departments, subsidiaries, or clients for an agency), with the members of each group and the members without a group. |
+| `manage_org_group` | Change the member groups of the user's organisation, or plan the same post or idea for a whole group, as the app does. |

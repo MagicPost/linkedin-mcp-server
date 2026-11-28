@@ -152,6 +152,10 @@ Also listed as a connector on Glama:
 
 [![MagicPost MCP connector](https://glama.ai/mcp/connectors/io.github.MagicPost/linkedin-mcp-server/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.MagicPost/linkedin-mcp-server)
 
+## License
+
+The files in this repository (registry metadata, connection examples, tool list and prompts) are released under the [MIT License](LICENSE). The license does not cover the hosted MagicPost service, which is governed by its [terms](https://magicpost.in/terms), nor the MagicPost name and logo.
+
 ## Support
 
 - Questions and bugs: open an issue here, or write to [support@magicpost.in](mailto:support@magicpost.in)

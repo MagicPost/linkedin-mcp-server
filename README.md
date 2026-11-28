@@ -148,6 +148,10 @@ Prices checked on November 27, 2026. The current grid is on the [pricing page](h
 
 This repository holds the public metadata of the hosted server: [`server.json`](server.json) for the [MCP Registry](https://registry.modelcontextprotocol.io) (`io.github.MagicPost/linkedin-mcp-server`), connection [examples](examples), the [tool list](TOOLS.md) and [prompt examples](PROMPTS.md). The server runs at `mcp.magicpost.in`; its source code is not in this repository.
 
+Also listed as a connector on Glama:
+
+[![MagicPost MCP connector](https://glama.ai/mcp/connectors/io.github.MagicPost/linkedin-mcp-server/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.MagicPost/linkedin-mcp-server)
+
 ## Support
 
 - Questions and bugs: open an issue here, or write to [support@magicpost.in](mailto:support@magicpost.in)

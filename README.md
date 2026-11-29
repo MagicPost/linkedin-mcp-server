@@ -1,8 +1,8 @@
 # MagicPost LinkedIn MCP Server
 
-The official MCP server of [MagicPost](https://magicpost.in). Connect Claude, ChatGPT, Gemini, Perplexity, Grok, Mistral, Cursor, Claude Code or Codex to your MagicPost account, then write, schedule and publish LinkedIn posts, reply to comments, find leads and read your analytics from a conversation.
+[MagicPost](https://magicpost.in) is the LinkedIn tool to write, schedule and analyze your posts, in your own voice and through LinkedIn's official API. This is its official MCP server: connect Claude, ChatGPT, Gemini, Perplexity, Grok, Mistral, Cursor, Claude Code or Codex to your MagicPost account, then write, schedule and publish LinkedIn posts, reply to comments, detect leads among the people who engage with your posts and read your analytics from a conversation.
 
-MagicPost is a LinkedIn verified partner: publishing and your own post analytics run on official LinkedIn endpoints. The server is hosted by MagicPost, so there is nothing to install or self-host.
+MagicPost is a LinkedIn-verified partner: publishing and your own post analytics run on official LinkedIn endpoints. The server is hosted by MagicPost, so there is nothing to install or self-host.
 
 | | |
 |---|---|

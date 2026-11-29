@@ -4,7 +4,7 @@ The server at `https://mcp.magicpost.in/mcp` exposes **105 tools** in 11 groups.
 
 Every tool carries a title and a safety annotation: 47 are read-only (`readOnlyHint`), 58 write or delete (`destructiveHint`), so a client can ask for confirmation before anything changes.
 
-An organisation admin can run 98 of the 105 tools on an account they manage by passing `member_user_id`. An account that manages nobody is not shown the 11 organisation admin tools, so its assistant lists 94.
+An organisation admin can run 96 of the 105 tools on an account they manage by passing `member_user_id`. An account that manages nobody is not shown the 11 organisation admin tools, so its assistant lists 94.
 
 | Group | Tools |
 |---|---:|

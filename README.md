@@ -12,14 +12,32 @@ MagicPost is a LinkedIn-verified partner: publishing and your own post analytics
 | **Tools** | 105, each with a title and a read-only or destructive annotation ([full list](TOOLS.md)) |
 | **Works with** | Claude, ChatGPT, Gemini, Perplexity, Grok, Mistral, Cursor, Claude Code, Codex, and any MCP client that supports Streamable HTTP |
 | **LinkedIn access** | Official LinkedIn API for publishing and for your own post analytics |
-| **Teams and agencies** | One connection for every LinkedIn account you manage (98 of the 105 tools) |
+| **Teams and agencies** | One connection for every LinkedIn account you manage (96 of the 105 tools) |
 | **Price** | Included in the Creator plan ($69/mo.), in Team and Agency ($59/mo. per Creator seat, from 2 seats) and in the free trial |
 | **Documentation** | [dev.magicpost.in](https://dev.magicpost.in) |
 | **Last updated** | November 27, 2026 |
 
+## In this repository
+
+| Folder or file | What it holds |
+|---|---|
+| [`assistants/`](assistants) | One setup guide per assistant: [Claude](assistants/claude.md), [ChatGPT](assistants/chatgpt.md), [Gemini](assistants/gemini.md), [Perplexity](assistants/perplexity.md), [Claude Code](assistants/claude-code.md), [Cursor](assistants/cursor.md), [Codex](assistants/codex.md). Server URL, authentication, steps, limits and three prompts to start |
+| [`skills/`](skills) | Agent Skills for Claude built on the server ([index](skills/README.md)) |
+| [`TOOLS.md`](TOOLS.md) | The 105 tools, one line each |
+| [`PROMPTS.md`](PROMPTS.md) | Prompts that work, grouped by job |
+| [`examples/`](examples) | Configuration files to copy |
+
+## Official API or session cookie
+
+MagicPost publishes through LinkedIn's official API, with no session cookie and no LinkedIn password.
+
+**What it changes for your account.** You link LinkedIn to MagicPost on LinkedIn's own authorization screen (OAuth), and you can withdraw that authorization from your LinkedIn settings. Your assistant signs in to MagicPost, never to LinkedIn: it holds neither your LinkedIn password nor a copy of your browser session. A server that works from a session cookie or a stored browser login acts on LinkedIn's website as if it were you at the keyboard. The most starred open-source LinkedIn MCP server on GitHub states the consequence in its own README: "LinkedIn's User Agreement prohibits automated access, and accounts using automated tools can be restricted or banned." ([stickerdaniel/linkedin-mcp-server](https://github.com/stickerdaniel/linkedin-mcp-server), read on November 29, 2026).
+
+**What the official API covers here, and what it does not.** Publishing, scheduling, deleting a published post, liking, commenting, replying, and reading your impressions and your follower counts go through LinkedIn's official API, with the authorization you gave. Some reads rely on a data provider instead: per-post statistics (the list of your posts and their public counters; impressions come from the official API), the comments your posts receive, the engagement feed, inspiration posts and leads. The difference with a session-cookie server is the risk for your account, not the origin of every piece of data.
+
 ## Connect your assistant
 
-AI assistants connect by sign-in: paste the server URL, log in to MagicPost in the window that opens, done. You also find these steps in the app under **Settings → API & MCP → Connect a tool**.
+AI assistants connect by sign-in: paste the server URL, log in to MagicPost in the window that opens, done. You also find these steps in the app under **Settings → API & MCP → Connect a tool**, and each assistant has its own guide in [`assistants/`](assistants), with its limits and three prompts to start.
 
 ### Claude (claude.ai, desktop app, mobile)
 
@@ -94,7 +112,7 @@ You never name a tool: you ask in plain language and the assistant picks the too
 
 ## Teams and agencies
 
-An administrator of a Team or Agency organisation connects once and works on every LinkedIn account they manage. 98 of the 105 tools accept the account to serve (`member_user_id`, or the `X-MagicPost-Member-Id` header on the REST API). The tool then runs as if the admin had switched to that account in the app: the member's writing style, knowledge base, credits, quotas, LinkedIn connection and approval mode apply.
+An administrator of a Team or Agency organisation connects once and works on every LinkedIn account they manage. 96 of the 105 tools accept the account to serve (`member_user_id`, or the `X-MagicPost-Member-Id` header on the REST API). The tool then runs as if the admin had switched to that account in the app: the member's writing style, knowledge base, credits, quotas, LinkedIn connection and approval mode apply.
 
 - An account manager only reaches the accounts assigned to them.
 - Billing, credit purchases, CRM connections, account security and the LinkedIn connection are never opened for a managed account.
@@ -146,7 +164,7 @@ Prices checked on November 27, 2026. The current grid is on the [pricing page](h
 
 ## About this repository
 
-This repository holds the public metadata of the hosted server: [`server.json`](server.json) for the [MCP Registry](https://registry.modelcontextprotocol.io) (`io.github.MagicPost/linkedin-mcp-server`), connection [examples](examples), the [tool list](TOOLS.md) and [prompt examples](PROMPTS.md). The server runs at `mcp.magicpost.in`; its source code is not in this repository.
+This repository holds the public metadata of the hosted server: [`server.json`](server.json) for the [MCP Registry](https://registry.modelcontextprotocol.io) (`io.github.MagicPost/linkedin-mcp-server`), connection [examples](examples), one [guide per assistant](assistants), [skills](skills), the [tool list](TOOLS.md) and [prompt examples](PROMPTS.md). The server runs at `mcp.magicpost.in`; its source code is not in this repository.
 
 Also listed as a connector on Glama:
 

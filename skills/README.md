@@ -6,7 +6,7 @@ A skill does nothing alone. Connect the server first (`https://mcp.magicpost.in/
 
 | Skill | What it does | Main tools | Writes on LinkedIn |
 |---|---|---|---|
-| [`linkedin-carousel`](linkedin-carousel-claude-skill/SKILL.md) | Builds a carousel as HTML slides and attaches it to a draft as a PDF document post | `attach_html_slides`, `create_or_update_post`, `get_post` | No, it stops at the draft |
+| [`linkedin-carousel`](linkedin-carousel/SKILL.md) | Builds a carousel as HTML slides and attaches it to a draft as a PDF document post | `attach_html_slides`, `create_or_update_post`, `get_post` | No, it stops at the draft |
 | [`linkedin-leads-from-post-engagers`](linkedin-leads-from-post-engagers/SKILL.md) | Lists the people who reacted to your posts, scored against your ICP, and sends the ones you choose to your CRM | `list_leads`, `get_lead`, `detect_leads`, `send_leads_to_crm` | No. It can spend lead credits and write in your CRM, each after your yes |
 | [`linkedin-engagement-routine`](linkedin-engagement-routine/SKILL.md) | Runs an engagement session from your MagicPost feed: goals, queue, posts to engage with, comment drafts | `get_engagement_feed`, `engage_with_post`, `list_engagement_queue` | Yes, likes and comments, queued after you approve each one |
 | [`reply-to-linkedin-comments`](reply-to-linkedin-comments/SKILL.md) | Reads the comments on your own posts, finds the unanswered ones, drafts replies | `list_received_comments`, `reply_to_comment` | Yes, replies, queued after you approve each one |
@@ -20,7 +20,7 @@ Skills are folders. Copy the ones you want into your personal skills folder (all
 ```bash
 git clone https://github.com/MagicPost/linkedin-mcp-server.git
 mkdir -p ~/.claude/skills
-cp -r linkedin-mcp-server/skills/linkedin-carousel-claude-skill ~/.claude/skills/
+cp -r linkedin-mcp-server/skills/linkedin-carousel ~/.claude/skills/
 cp -r linkedin-mcp-server/skills/linkedin-leads-from-post-engagers ~/.claude/skills/
 cp -r linkedin-mcp-server/skills/linkedin-engagement-routine ~/.claude/skills/
 cp -r linkedin-mcp-server/skills/reply-to-linkedin-comments ~/.claude/skills/
@@ -42,14 +42,11 @@ Custom skills are uploaded as ZIP files, one per skill, and need code execution 
 
 ```bash
 cd linkedin-mcp-server/skills
-cp -r linkedin-carousel-claude-skill linkedin-carousel
 zip -r linkedin-carousel.zip linkedin-carousel
 zip -r linkedin-leads-from-post-engagers.zip linkedin-leads-from-post-engagers
 zip -r linkedin-engagement-routine.zip linkedin-engagement-routine
 zip -r reply-to-linkedin-comments.zip reply-to-linkedin-comments
 ```
-
-The carousel folder is copied under its skill name first because a skill name cannot contain the word "claude".
 
 Then, in Claude: open **Customize > Skills**, upload each ZIP and turn the skill on. The MagicPost connector must be added in the same account (**Settings > Connectors > Add custom connector**).
 

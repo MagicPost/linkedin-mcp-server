@@ -36,6 +36,6 @@ Already have MagicPost as a connector on your Claude account? Per the Claude Cod
 | "Attach build-time.png from this folder to a new draft and write its alt text." | `create_or_update_post`, `prepare_post_media_upload`, `complete_post_media_upload` |
 | "List my posts published this month with their metrics and write them to a CSV file." | `list_linkedin_post_metrics` |
 
-Full guide, with the recorded runs, and the Cursor and Codex configuration: <https://magicpost.in/features/linkedin-mcp/claude-code>
+Product page: <https://magicpost.in/features/linkedin-mcp>
 
 See also [cursor.md](cursor.md) and [codex.md](codex.md).

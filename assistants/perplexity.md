@@ -33,4 +33,4 @@ MagicPost is added to Perplexity as a custom remote connector. Research in Perpl
 | "Add this angle to my notebook, with a note on where it came from." | `add_idea_to_notebook` |
 | "Put that idea on Thursday at 9 am in the calendar. Do not write the post yet." | `manage_calendar_idea` |
 
-Full guide: <https://magicpost.in/features/linkedin-mcp/perplexity>
+Product page: <https://magicpost.in/features/linkedin-mcp>

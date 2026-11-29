@@ -30,4 +30,4 @@ Where your Google account can add a custom MCP server, Gemini connects to MagicP
 | "When should I post for a United States audience?" | `get_recommended_posting_times` |
 | "Which post formats work best for me compared with creators of my size?" | `get_insights` |
 
-Full guide: <https://magicpost.in/features/linkedin-mcp/gemini>
+Product page: <https://magicpost.in/features/linkedin-mcp>

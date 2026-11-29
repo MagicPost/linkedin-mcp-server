@@ -38,4 +38,4 @@ Cursor then has its row under **Your connections** in MagicPost.
 | "Turn the three points of that draft into a carousel and attach it." | `attach_html_slides` |
 | "What is scheduled this week, and is Thursday free?" | `get_calendar` |
 
-The configuration is also described on the Claude Code page of the site: <https://magicpost.in/features/linkedin-mcp/claude-code>
+Product page: <https://magicpost.in/features/linkedin-mcp>

@@ -35,4 +35,4 @@ Claude then appears under **Your connections** in MagicPost, with a **Disconnect
 | "What is planned in my calendar for the next two weeks, and which days are empty?" | `get_calendar` |
 | "Score that draft for AI-sounding phrasing and tell me what to rewrite." | `score_post` |
 
-Full guide, with the answers recorded for these prompts: <https://magicpost.in/features/linkedin-mcp/claude>
+Product page: <https://magicpost.in/features/linkedin-mcp>

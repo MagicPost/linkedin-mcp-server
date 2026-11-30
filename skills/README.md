@@ -11,7 +11,9 @@ A skill does nothing alone. Connect the server first (`https://mcp.magicpost.in/
 | [`linkedin-engagement-routine`](linkedin-engagement-routine/SKILL.md) | Runs an engagement session from your MagicPost feed: goals, queue, posts to engage with, comment drafts | `get_engagement_feed`, `engage_with_post`, `list_engagement_queue` | Yes, likes and comments, queued after you approve each one |
 | [`reply-to-linkedin-comments`](reply-to-linkedin-comments/SKILL.md) | Reads the comments on your own posts, finds the unanswered ones, drafts replies | `list_received_comments`, `reply_to_comment` | Yes, replies, queued after you approve each one |
 
-Every skill asks before a public action, a credit spend or a CRM write. Likes, comments and replies never go out at once: MagicPost queues them and spaces them like a person would.
+Every skill asks before a public action, a credit spend or a CRM write. Likes, comments and replies never go out all at once: MagicPost queues them and spaces them out.
+
+Each skill has a page on the site with the prompts we ran and the answers the production server returned: [carousel](https://magicpost.in/features/linkedin-mcp/recipes/linkedin-carousel-claude-skill), [leads](https://magicpost.in/features/linkedin-mcp/recipes/linkedin-leads-from-post-engagers), [engagement routine](https://magicpost.in/features/linkedin-mcp/recipes/linkedin-engagement-routine), [replies to comments](https://magicpost.in/features/linkedin-mcp/recipes/reply-to-linkedin-comments). All four are listed under [Claude skills for LinkedIn](https://magicpost.in/features/linkedin-mcp/recipes).
 
 ## Install in Claude Code
 

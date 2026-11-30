@@ -34,4 +34,6 @@ ChatGPT then has its row under **Your connections** in MagicPost.
 | "Show me four templates for an actionable post." | `list_templates` |
 | "Which drafts are waiting in my account?" | `list_my_posts` |
 
-Product page: <https://magicpost.in/features/linkedin-mcp>
+Full guide: <https://magicpost.in/features/linkedin-mcp/chatgpt>
+
+Also in [Français](https://magicpost.in/fr/features/linkedin-mcp/chatgpt), [Deutsch](https://magicpost.in/de/features/linkedin-mcp/chatgpt), [Español](https://magicpost.in/es/features/linkedin-mcp/chatgpt), [Italiano](https://magicpost.in/it/features/linkedin-mcp/chatgpt), [Nederlands](https://magicpost.in/nl/features/linkedin-mcp/chatgpt), [Português (Brasil)](https://magicpost.in/pt-br/features/linkedin-mcp/chatgpt).

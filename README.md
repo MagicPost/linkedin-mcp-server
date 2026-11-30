@@ -155,6 +155,10 @@ Prices checked on November 27, 2026. The current grid is on the [pricing page](h
 - [Tool catalog](https://dev.magicpost.in/mcp/tools): inputs and outputs of the 108 tools
 - [Media, visuals and carousels](https://dev.magicpost.in/mcp/media-attachments)
 - [REST API reference](https://dev.magicpost.in/api-reference/overview)
+- Setup guides with recorded answers: [Claude](https://magicpost.in/features/linkedin-mcp/claude), [ChatGPT](https://magicpost.in/features/linkedin-mcp/chatgpt), [Gemini](https://magicpost.in/features/linkedin-mcp/gemini), [Perplexity](https://magicpost.in/features/linkedin-mcp/perplexity), [Claude Code, Cursor and Codex](https://magicpost.in/features/linkedin-mcp/claude-code)
+- [LinkedIn MCP tools](https://magicpost.in/features/linkedin-mcp/tools): what the catalog covers, limits and price
+- [Claude skills for LinkedIn](https://magicpost.in/features/linkedin-mcp/recipes): the four skills of this repository, each tested on the production server
+- Comparison: [LinkedIn MCP servers, official API or session cookie](https://magicpost.in/blog/best-linkedin-mcp-server)
 - Guide: [the LinkedIn MCP server, use case by use case](https://magicpost.in/blog/linkedin-mcp-server)
 - Guide: [posting and scheduling on LinkedIn from Claude](https://magicpost.in/blog/schedule-linkedin-posts-from-claude)
 - Guide: [reading your LinkedIn analytics in Claude](https://magicpost.in/blog/linkedin-analytics-in-claude)

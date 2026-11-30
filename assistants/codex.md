@@ -37,4 +37,6 @@ codex mcp login magicpost
 | "Score that draft for AI-sounding phrasing and fix the flagged passages." | `score_post`, `create_or_update_post` |
 | "Give me the metrics of my posts from the last 30 days as a table." | `list_linkedin_post_metrics` |
 
-Product page: <https://magicpost.in/features/linkedin-mcp>
+The configuration is also described on the Claude Code page of the site: <https://magicpost.in/features/linkedin-mcp/claude-code>
+
+Also in [Français](https://magicpost.in/fr/features/linkedin-mcp/claude-code), [Deutsch](https://magicpost.in/de/features/linkedin-mcp/claude-code), [Español](https://magicpost.in/es/features/linkedin-mcp/claude-code), [Italiano](https://magicpost.in/it/features/linkedin-mcp/claude-code), [Nederlands](https://magicpost.in/nl/features/linkedin-mcp/claude-code), [Português (Brasil)](https://magicpost.in/pt-br/features/linkedin-mcp/claude-code).

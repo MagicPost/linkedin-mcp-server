@@ -1,25 +1,25 @@
 # Tools of the MagicPost LinkedIn MCP server
 
-The server at `https://mcp.magicpost.in/mcp` exposes **105 tools** in 11 groups. This list was generated from the production server on November 27, 2026. The live reference, with every input and output, is the [tool catalog](https://dev.magicpost.in/mcp/tools): a connected assistant always gets the current list from the server itself.
+The server at `https://mcp.magicpost.in/mcp` exposes **108 tools** in 11 groups. This list was generated from the production server on November 30, 2026. The live reference, with every input and output, is the [tool catalog](https://dev.magicpost.in/mcp/tools): a connected assistant always gets the current list from the server itself.
 
-Every tool carries a title and a safety annotation: 47 are read-only (`readOnlyHint`), 58 write or delete (`destructiveHint`), so a client can ask for confirmation before anything changes.
+Every tool carries a title and a safety annotation: 50 are read-only (`readOnlyHint`), 58 write or delete (`destructiveHint`), so a client can ask for confirmation before anything changes.
 
-An organisation admin can run 96 of the 105 tools on an account they manage by passing `member_user_id`. An account that manages nobody is not shown the 11 organisation admin tools, so its assistant lists 94.
+An organisation admin can run 98 of the 108 tools on an account they manage by passing `member_user_id`. An account that manages nobody is not shown the 11 organisation admin tools, so its assistant lists 97.
 
 | Group | Tools |
 |---|---:|
 | [Generation & styles](#generation--styles) | 7 |
-| [Posts](#posts) | 17 |
+| [Posts](#posts) | 18 |
 | [Scheduling & calendar](#scheduling--calendar) | 8 |
 | [Post discussion & approval](#post-discussion--approval) | 2 |
 | [Ideas](#ideas) | 11 |
 | [Media library & collections](#media-library--collections) | 7 |
-| [Comments & engagement](#comments--engagement) | 14 |
+| [Comments & engagement](#comments--engagement) | 15 |
 | [Analytics & insights](#analytics--insights) | 6 |
 | [Inspiration](#inspiration) | 1 |
-| [Leads & CRM](#leads--crm) | 20 |
+| [Leads & CRM](#leads--crm) | 21 |
 | [Org / team](#org--team) | 12 |
-| **Total** | **105** |
+| **Total** | **108** |
 
 ## Generation & styles
 
@@ -50,7 +50,8 @@ An organisation admin can run 96 of the 105 tools on an account they manage by p
 | `score_post` | Run MagicPost's Post AI score on a LinkedIn post: the same scan as the editor's "Score IA". |
 | `delete_post` | Delete one of the user's posts (`post_id` from list_my_posts, get_calendar or get_post). |
 | `duplicate_post` | Copy one of the user's posts (draft, scheduled or published) into a new draft, like "Reuse this post" in the app: same text, same poll (votes reset), same link preview and, by default, the same media. |
-| `manage_labels` | The user's post labels, the colored tags of the MagicPost editor and "My posts". |
+| `list_labels` | The user's post labels (colored tags of posts and notebook ideas): `{id, name, color, post_count}`, the limit (30) and the colors. |
+| `manage_labels` | Change the user's post labels (read with list_labels). |
 | `import_linkedin_post` | Save a LinkedIn post, from any author, into one of the user's saved posts collections, from its link. |
 | `search_mentions` | Find the LinkedIn person or company page to @mention in a post or a comment, by name or by LinkedIn URL. |
 | `list_recent_mentions` | List the people and company pages the user has already tagged in MagicPost, the most recently added first: typically their team, their company page and regular partners. |
@@ -84,7 +85,7 @@ An organisation admin can run 96 of the 105 tools on an account they manage by p
 | `get_notebook_idea` | Read one idea of the user's MagicPost Idea notebook in full: notes, elements, labels, attached files, client visibility. |
 | `manage_notebook_idea` | Change, copy or delete one idea of the user's MagicPost Idea notebook. |
 | `manage_idea_attachment` | Attach a file to an idea of the user's notebook, or remove one. |
-| `manage_notebook_columns` | Read or change the columns of the user's notebook board, and the notebook setting "new ideas visible to the client". |
+| `manage_notebook_columns` | Change the columns of the user's notebook board and the setting "new ideas visible to the client" (read with list_notebook_ideas). |
 | `get_idea_generator` | Read the user's MagicPost idea generator (My ideas > Generator). |
 | `manage_idea_sources` | Add, edit or delete the sources the idea generator draws from, or suggest new ones from the user's LinkedIn profile. |
 | `generate_ideas` | Generate a batch of 6 LinkedIn post ideas with the MagicPost idea generator, exactly like the Generate button of the app. |
@@ -119,7 +120,8 @@ An organisation admin can run 96 of the 105 tools on an account they manage by p
 | `list_engagement_lists` | Read the user's Engagement lists: the lists of LinkedIn people and company pages they follow in MagicPost to like and comment on their posts (the "Engagement on other posts" page). |
 | `manage_engagement_list` | Change the user's Engagement lists (the LinkedIn people and pages they follow in MagicPost to engage with their posts). |
 | `manage_engagement_gesture` | Undo or change a like or a comment the user already made on a LinkedIn post (from MagicPost, the app or engage_with_post). |
-| `manage_comment_bookmarks` | The user's saved comments in MagicPost: reusable comment texts (with an optional image) offered when commenting on others' posts (`source` "engagement") or scheduling comments under their own posts (`source` "my_posts"). |
+| `list_comment_bookmarks` | The user's saved comments: reusable comment texts (optional image) for others' posts (`source` "engagement") or comments under their own posts (`source` "my_posts"), most used first. |
+| `manage_comment_bookmarks` | Change the user's saved comments (read with list_comment_bookmarks). |
 | `get_engagement_recommendations` | The Recommendations space of the user's Engagement page: LinkedIn profiles worth following and engaging with. |
 
 ## Analytics & insights
@@ -161,7 +163,8 @@ An organisation admin can run 96 of the 105 tools on an account they manage by p
 | `list_lead_exclusions` | Read the user's Leads exclusion list: the people and companies they never want to prospect. |
 | `manage_lead_exclusions` | Change the user's Leads exclusion list (people and companies never to prospect). |
 | `get_lead_credit_history` | Leads credit history: how the user's lead credits were used and refilled. |
-| `manage_crm_connections` | The connected tools of the Leads page: CRMs and webhooks that receive the user's leads. |
+| `list_crm_connections` | Read the connected tools of the Leads page (CRMs and webhooks that receive the user's leads). |
+| `manage_crm_connections` | Change the connected tools of the Leads page (CRMs, webhooks) and their routes (read with list_crm_connections). |
 | `send_leads_to_crm` | Send leads of this account (`prospect_id` values from list_leads) to one route of a connected tool, like the "Send to my tools" action of the Leads page. |
 
 ## Org / team

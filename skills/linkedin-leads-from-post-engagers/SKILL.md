@@ -13,7 +13,7 @@ How it works: MagicPost reads who liked or commented on a post, scores each pers
 
 | Call | Effect |
 |---|---|
-| `list_icps`, `get_leads_summary`, `list_leads`, `get_lead`, `get_detection_status` | Read only, no credit |
+| `list_icps`, `get_leads_summary`, `list_leads`, `get_lead`, `get_detection_status`, `list_crm_connections` | Read only, no credit |
 | `detect_leads` | 1 credit per person scored A, B or C. D costs nothing. The total is unknown before the run |
 | `score_icp_leads` with `mode: "score"` | Same price, on leads already stored |
 | `send_leads_to_crm` | Writes in the user's CRM. Hard to undo |
@@ -32,7 +32,7 @@ How it works: MagicPost reads who liked or commented on a post, scores each pers
    - Show the user all four. After a clear yes, call again with `confirm: false`.
    - Poll `MagicPost:get_detection_status` until `all_terminal` is true (usually 2 to 15 minutes), then go back to step 2.
 4. **Send to a CRM only on request.**
-   - `MagicPost:manage_crm_connections` with `action: "list"` returns connections and routes (`destination_id`).
+   - `MagicPost:list_crm_connections` returns connections and routes (`destination_id`).
    - Show the user the leads (role, level, ICP) and the route. After a clear yes, call `MagicPost:send_leads_to_crm` with `lead_ids` (up to 200) and `destination_id`.
    - Relay `message_for_user` and every entry of `refused` with its reason: `excluded`, `already_sent`, `not_found`.
 

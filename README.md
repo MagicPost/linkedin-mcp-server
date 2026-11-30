@@ -9,10 +9,10 @@ MagicPost is a LinkedIn-verified partner: publishing and your own post analytics
 | **Server URL** | `https://mcp.magicpost.in/mcp` |
 | **Transport** | Streamable HTTP |
 | **Authentication** | Sign-in (OAuth) for AI assistants, no API key to handle. API key (`Authorization: Bearer mp_...`) for automation tools and scripts |
-| **Tools** | 105, each with a title and a read-only or destructive annotation ([full list](TOOLS.md)) |
+| **Tools** | 108, each with a title and a read-only or destructive annotation ([full list](TOOLS.md)) |
 | **Works with** | Claude, ChatGPT, Gemini, Perplexity, Grok, Mistral, Cursor, Claude Code, Codex, and any MCP client that supports Streamable HTTP |
 | **LinkedIn access** | Official LinkedIn API for publishing and for your own post analytics |
-| **Teams and agencies** | One connection for every LinkedIn account you manage (96 of the 105 tools) |
+| **Teams and agencies** | One connection for every LinkedIn account you manage (98 of the 108 tools) |
 | **Price** | Included in the Creator plan ($69/mo.), in Team and Agency ($59/mo. per Creator seat, from 2 seats) and in the free trial |
 | **Documentation** | [dev.magicpost.in](https://dev.magicpost.in) |
 | **Last updated** | November 27, 2026 |
@@ -23,7 +23,7 @@ MagicPost is a LinkedIn-verified partner: publishing and your own post analytics
 |---|---|
 | [`assistants/`](assistants) | One setup guide per assistant: [Claude](assistants/claude.md), [ChatGPT](assistants/chatgpt.md), [Gemini](assistants/gemini.md), [Perplexity](assistants/perplexity.md), [Claude Code](assistants/claude-code.md), [Cursor](assistants/cursor.md), [Codex](assistants/codex.md). Server URL, authentication, steps, limits and three prompts to start |
 | [`skills/`](skills) | Agent Skills for Claude built on the server ([index](skills/README.md)) |
-| [`TOOLS.md`](TOOLS.md) | The 105 tools, one line each |
+| [`TOOLS.md`](TOOLS.md) | The 108 tools, one line each |
 | [`PROMPTS.md`](PROMPTS.md) | Prompts that work, grouped by job |
 | [`examples/`](examples) | Configuration files to copy |
 
@@ -84,17 +84,17 @@ n8n, Zapier, Make and your own code use an API key instead of a sign-in. Create 
 | Area | Tools | Examples |
 |---|---:|---|
 | Writing in your voice | 7 | `generate_post` (from a topic, a link, or a transcript of up to 150,000 characters), `list_templates`, `manage_generation_settings` |
-| Posts and media | 17 | `create_or_update_post`, `attach_media_to_post`, `attach_html_slides` (the assistant designs a visual or a carousel of 2 to 20 slides), `search_mentions` |
+| Posts and media | 18 | `create_or_update_post`, `attach_media_to_post`, `attach_html_slides` (the assistant designs a visual or a carousel of 2 to 20 slides), `search_mentions` |
 | Scheduling and calendar | 8 | `schedule_post`, `publish_post_now`, `get_calendar`, `get_recommended_posting_times`, `schedule_post_comment` |
 | Approval and discussion | 2 | `list_post_discussion`, `manage_post_discussion` |
 | Ideas | 11 | `add_idea_to_notebook`, `generate_ideas`, `manage_idea_sources` |
 | Media library and saved posts | 7 | `list_media_library`, `attach_library_media_to_post`, `manage_collection` |
-| Comments and engagement | 14 | `list_received_comments`, `reply_to_comment`, `engage_with_post`, `get_engagement_feed` |
+| Comments and engagement | 15 | `list_received_comments`, `reply_to_comment`, `engage_with_post`, `get_engagement_feed` |
 | Analytics | 6 | `get_metrics_summary`, `list_linkedin_post_metrics`, `get_insights` |
 | Inspiration | 1 | `search_inspiration_posts` |
-| Leads and CRM | 20 | `detect_leads`, `list_leads`, `create_icp`, `send_leads_to_crm` |
+| Leads and CRM | 21 | `detect_leads`, `list_leads`, `create_icp`, `send_leads_to_crm` |
 | Teams and agencies | 12 | `list_org_members`, `get_org_metrics_summary`, `get_team_activity`, `manage_org_group` |
-| **Total** | **105** | [All tools, one line each](TOOLS.md) |
+| **Total** | **108** | [All tools, one line each](TOOLS.md) |
 
 You never name a tool: you ask in plain language and the assistant picks the tools. See [PROMPTS.md](PROMPTS.md) for prompts that work, grouped by job.
 
@@ -112,7 +112,7 @@ You never name a tool: you ask in plain language and the assistant picks the too
 
 ## Teams and agencies
 
-An administrator of a Team or Agency organisation connects once and works on every LinkedIn account they manage. 96 of the 105 tools accept the account to serve (`member_user_id`, or the `X-MagicPost-Member-Id` header on the REST API). The tool then runs as if the admin had switched to that account in the app: the member's writing style, knowledge base, credits, quotas, LinkedIn connection and approval mode apply.
+An administrator of a Team or Agency organisation connects once and works on every LinkedIn account they manage. 98 of the 108 tools accept the account to serve (`member_user_id`, or the `X-MagicPost-Member-Id` header on the REST API). The tool then runs as if the admin had switched to that account in the app: the member's writing style, knowledge base, credits, quotas, LinkedIn connection and approval mode apply.
 
 - An account manager only reaches the accounts assigned to them.
 - Billing, credit purchases, CRM connections, account security and the LinkedIn connection are never opened for a managed account.
@@ -152,7 +152,7 @@ Prices checked on November 27, 2026. The current grid is on the [pricing page](h
 ## Documentation and guides
 
 - [Quickstart](https://dev.magicpost.in/quickstart): connect an assistant in 3 steps
-- [Tool catalog](https://dev.magicpost.in/mcp/tools): inputs and outputs of the 105 tools
+- [Tool catalog](https://dev.magicpost.in/mcp/tools): inputs and outputs of the 108 tools
 - [Media, visuals and carousels](https://dev.magicpost.in/mcp/media-attachments)
 - [REST API reference](https://dev.magicpost.in/api-reference/overview)
 - Guide: [the LinkedIn MCP server, use case by use case](https://magicpost.in/blog/linkedin-mcp-server)
